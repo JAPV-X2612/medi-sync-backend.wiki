@@ -60,23 +60,26 @@ layer fully testable without any infrastructure running.
 ```mermaid
 flowchart LR
     subgraph APP["application/"]
+        direction TB
         UC["Use Case"]
         PORT["Port\ninterface"]
+        UC -->|depends on| PORT
     end
 
     subgraph INFRA["infrastructure/"]
+        direction TB
         REPO["TypeORM\nAdapter"]
         PUB["RabbitMQ\nAdapter"]
         MAIL["Nodemailer\nAdapter"]
     end
 
     subgraph TECH["Technology"]
+        direction TB
         PG[("PostgreSQL")]
         MQ[("RabbitMQ")]
         SMTP["SMTP"]
     end
 
-    UC -->|depends on| PORT
     REPO -->|implements| PORT
     PUB -->|implements| PORT
     MAIL -->|implements| PORT
