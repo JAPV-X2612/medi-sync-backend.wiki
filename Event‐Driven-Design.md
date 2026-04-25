@@ -10,7 +10,7 @@ This is how we avoided tight coupling between services in MediSync.
 
 The alternative to events is direct HTTP calls between services: when a patient registers,
 the patient-service calls the appointments-service to say "hey, a new patient exists". That
-approach works until the appointments-service is down, or slow, or the network has a hiccup —
+approach works until the appointments-service is down, or slow, or the network has a hiccup,
 at which point the patient registration fails too.
 
 With events, the patient-service publishes `event.patient.registered` and moves on. The
@@ -50,8 +50,6 @@ This makes them readable as business statements: *patient registered*, *appointm
 
 ## Event Catalogue
 
-<!-- IMAGE PLACEHOLDER — Domain events board -->
-> 📷 _Insert domain events board here_
 
 | Routing Key | Source | Consumers |
 |---|---|---|
@@ -71,8 +69,6 @@ This makes them readable as business statements: *patient registered*, *appointm
 
 ## Command Catalogue
 
-<!-- IMAGE PLACEHOLDER — Commands and actors diagram -->
-> 📷 _Insert commands and actors diagram here_
 
 | Routing Key | Actor | Target |
 |---|---|---|
@@ -105,7 +101,7 @@ This is the most event-rich flow in the system and a good example of how everyth
 ```
 
 The HTTP response for step 5 returns before the email is sent. Confirmation is recorded the
-moment the domain transition is persisted — email delivery is a side effect, not a blocker.
+moment the domain transition is persisted, email delivery is a side effect, not a blocker.
 
 <br>
 
@@ -113,7 +109,7 @@ moment the domain transition is persisted — email delivery is a side effect, n
 
 Event payloads are versioned and documented in `contracts/events/domain-events.json`. This file
 is the source of truth. When a producer needs to change an event payload, the contract is updated
-first and reviewed before any service code changes — so consumers are never surprised.
+first and reviewed before any service code changes, so consumers are never surprised.
 
 ```json
 {
