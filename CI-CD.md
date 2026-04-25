@@ -68,7 +68,7 @@ everything, don't run that without being sure.
 
 ## CI/CD Pipeline
 
-<img alt="image" src="https://github.com/user-attachments/assets/c518c7c9-085d-4800-aaaa-7e8137cf91f8" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/c518c7c9-085d-4800-aaaa-7e8137cf91f8" />
 
 The pipeline has three stages that run in sequence. No stage starts until the previous one
 passes, and no image is published unless all three succeed.
@@ -152,4 +152,4 @@ The pipeline makes quality non-negotiable. There is no path from source code to 
 image that bypasses the tests or the SonarCloud gate. A service with failing tests, a
 TypeScript error, or a quality gate failure simply doesn't ship.
 
-<img width="1600" height="792" alt="image" src="https://github.com/user-attachments/assets/0d36f7e4-0c00-4218-8d31-605e24b88936" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/0d36f7e4-0c00-4218-8d31-605e24b88936" />
