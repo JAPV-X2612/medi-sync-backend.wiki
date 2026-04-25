@@ -12,7 +12,7 @@
 
 MediSync is a medical appointment management platform built with an event-driven microservices
 architecture. Patients register, browse specialist doctors, pick a time slot, and get an email
-confirmation — all without any service needing to call another one directly.
+confirmation, all without any service needing to call another one directly.
 
 <br>
 
