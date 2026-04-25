@@ -11,7 +11,9 @@ without touching a single use case.
 
 <br>
 
-> 📷 _Insert full architecture diagram here_
+<img width="935" height="608" alt="image" src="https://github.com/user-attachments/assets/51005f2a-c99e-4df4-9005-466256f1e303" />
+
+<br>
 
 <br>
 
