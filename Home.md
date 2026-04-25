@@ -18,28 +18,32 @@ confirmation — all without any service needing to call another one directly.
 
 ## Application
 
-> 🖥️ Frontend — [medi-sync-frontend-link](https://github.com/JAPV-X2612/medi-sync-frontend)
+<br>
+
+> [!IMPORTANT]
+> 🖥️ Frontend — [MediSync frontend link](https://github.com/JAPV-X2612/medi-sync-frontend)
 
 <br>
+
 
 <table>
   <tr>
     <td width="50%">
-      <img width="2560" height="1342" alt="1" src="https://github.com/user-attachments/assets/ead3b40b-e3aa-4aff-b6e9-2017d3481f04" />
+      <img alt="image" src="https://github.com/user-attachments/assets/a7627e83-096d-4915-a347-6c04fc77c199" />
       <p align="center"><sub>Screenshot 1</sub></p>
     </td>
     <td width="50%">
-      <img width="1600" height="844" alt="2" src="https://github.com/user-attachments/assets/0d580480-cf9f-4f28-af00-cb33c15dadc0" />
+      <img alt="2" src="https://github.com/user-attachments/assets/0d580480-cf9f-4f28-af00-cb33c15dadc0" />
       <p align="center"><sub>Screenshot 2</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img width="1600" height="839" alt="3" src="https://github.com/user-attachments/assets/f6720f18-c4f7-4e45-bcb2-a7782e99ea09" />
+      <img alt="3" src="https://github.com/user-attachments/assets/f6720f18-c4f7-4e45-bcb2-a7782e99ea09" />
       <p align="center"><sub>Screenshot 3</sub></p>
     </td>
     <td width="50%">
-      <img width="1600" height="841" alt="4" src="https://github.com/user-attachments/assets/a5f1cfc6-ef44-4684-85f1-55ca0a13ff64" />
+      <img alt="4" src="https://github.com/user-attachments/assets/a5f1cfc6-ef44-4684-85f1-55ca0a13ff64" />
       <p align="center"><sub>Screenshot 4</sub></p>
     </td>
   </tr>
