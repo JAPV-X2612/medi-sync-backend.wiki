@@ -64,25 +64,29 @@ of those knows `infrastructure/` exists.
 ## How a Request Flows Through the System
 
 Taking "register a patient" as the example, this pattern repeats for every write operation:
+```mermaid
+flowchart TD
+    FE(["React App\nPOST /patients"])
+    GW["API Gateway"]
+    UC["CreatePatientUseCase"]
+    PG[("PostgreSQL")]
+    MQ[("RabbitMQ\nmedi-sync.events")]
+    AS(["appointments-service"])
+    RES(["React App\n201 Created"])
 
-```
-React App  →  POST /patients
-    │
-API Gateway (CORS, logging, proxying)
-    │
-PatientsController  →  CreatePatientUseCase.execute(dto)
-    │
-    ├─ checks for duplicate email via IPatientRepository
-    ├─ Patient.create(props)  →  Email.create(), Phone.create()
-    ├─ IPatientRepository.save(patient)
-    └─ IEventPublisher.publish('event.patient.registered', payload)
-              │
-    PatientTypeOrmRepository  →  PostgreSQL
-    RabbitMQEventPublisherAdapter  →  medi-sync.events exchange
-              │
-    appointments-service receives the event asynchronously
-              │
-HTTP 201 Created  →  React App
+    FE --> GW --> UC
+    UC -->|check + save| PG
+    UC -->|event.patient.registered| MQ
+    MQ -.->|async| AS
+    UC --> RES
+
+    classDef client fill:#6d28d9,color:#fff,stroke:none
+    classDef svc    fill:#1e40af,color:#fff,stroke:none
+    classDef infra  fill:#92400e,color:#fff,stroke:none
+
+    class FE,RES client
+    class GW,UC svc
+    class PG,MQ,AS infra
 ```
 
 <br>
