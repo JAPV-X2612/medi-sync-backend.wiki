@@ -10,7 +10,7 @@ YAGNI each show up in MediSync.
 
 ### Single Responsibility
 
-Every class in the project has one job. Controllers parse HTTP requests and delegate — that's
+Every class in the project has one job. Controllers parse HTTP requests and delegate, that's
 it. Use cases run exactly one business operation. Domain entities enforce invariants. Repository
 adapters handle persistence mapping. None of these bleed into each other.
 
@@ -130,12 +130,12 @@ removing more, we left it out.
 
 A few things we deliberately did not build:
 
-- No retry logic in the event publisher — real production systems need it, but no current use
+- No retry logic in the event publisher, real production systems need it, but no current use
   case requires it.
 - No `metadata` fields on DTOs for hypothetical future payloads.
-- No JWT handling in auth-service — authentication is out of scope, so the service is a stub
+- No JWT handling in auth-service, authentication is out of scope, so the service is a stub
   that builds and starts but contains no logic.
-- No generic repository base class — each adapter implements its interface directly, because
+- No generic repository base class, each adapter implements its interface directly, because
   the shared abstraction didn't exist yet and pre-building it would have been speculation.
 
 Every field, method, and class in the system maps to a concrete, current requirement.
