@@ -57,8 +57,43 @@ layer fully testable without any infrastructure running.
 
 <br>
 
-<!-- IMAGE PLACEHOLDER — Dependency inversion diagram -->
-> 📷 _Insert DIP diagram here_
+```mermaid
+flowchart LR
+    subgraph APP["application/"]
+        UC["Use Case"]
+        PORT["Port\ninterface"]
+    end
+
+    subgraph INFRA["infrastructure/"]
+        REPO["TypeORM\nAdapter"]
+        PUB["RabbitMQ\nAdapter"]
+        MAIL["Nodemailer\nAdapter"]
+    end
+
+    subgraph TECH["Technology"]
+        PG[("PostgreSQL")]
+        MQ[("RabbitMQ")]
+        SMTP["SMTP"]
+    end
+
+    UC -->|depends on| PORT
+    REPO -->|implements| PORT
+    PUB -->|implements| PORT
+    MAIL -->|implements| PORT
+    REPO --> PG
+    PUB --> MQ
+    MAIL --> SMTP
+
+    classDef app   fill:#1e40af,color:#fff,stroke:none
+    classDef port  fill:#0f766e,color:#fff,stroke:none
+    classDef infra fill:#92400e,color:#fff,stroke:none
+    classDef tech  fill:#4b5563,color:#fff,stroke:none
+
+    class UC app
+    class PORT port
+    class REPO,PUB,MAIL infra
+    class PG,MQ,SMTP tech
+```
 
 <br>
 
