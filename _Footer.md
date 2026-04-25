@@ -1,7 +1,3 @@
-<br>
-
----
-
 <div align="center">
 
 *Andrés Chavarro · Jesús Pinzón · Laura Rodríguez · Sergio Bejarano*
