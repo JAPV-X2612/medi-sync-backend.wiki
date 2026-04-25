@@ -30,21 +30,21 @@ confirmation — all without any service needing to call another one directly.
   <tr>
     <td width="50%">
       <img alt="1" src="https://github.com/user-attachments/assets/d97066f6-5171-4cad-a791-0cfdc96703bc" />
-      <p align="center"><sub>Screenshot 1</sub></p>
+      <p align="center"><sub>User Home</sub></p>
     </td>
     <td width="50%">
       <img alt="2" src="https://github.com/user-attachments/assets/0d580480-cf9f-4f28-af00-cb33c15dadc0" />
-      <p align="center"><sub>Screenshot 2</sub></p>
+      <p align="center"><sub>Appointment View</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
       <img alt="3" src="https://github.com/user-attachments/assets/f6720f18-c4f7-4e45-bcb2-a7782e99ea09" />
-      <p align="center"><sub>Screenshot 3</sub></p>
+      <p align="center"><sub>Appointment Creation</sub></p>
     </td>
     <td width="50%">
       <img alt="4" src="https://github.com/user-attachments/assets/a5f1cfc6-ef44-4684-85f1-55ca0a13ff64" />
-      <p align="center"><sub>Screenshot 4</sub></p>
+      <p align="center"><sub>Appointment Confirmation</sub></p>
     </td>
   </tr>
 </table>
