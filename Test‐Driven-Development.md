@@ -1,5 +1,5 @@
 We followed TDD throughout the project: write a failing test first, implement just enough to
-make it pass, then clean up. The tests aren't there to prove the code works after the fact —
+make it pass, then clean up. The tests aren't there to prove the code works after the fact
 they shaped how the code was written.
 
 <br>
@@ -10,7 +10,7 @@ The cycle is simple but strict:
 
 - **Red** — write a test that describes the expected behaviour. It fails because nothing exists yet.
 - **Green** — write the minimum code to make it pass. No more.
-- **Refactor** — clean up the implementation. The test keeps you honest — if it still passes, nothing broke.
+- **Refactor** — clean up the implementation. The test keeps you honest, if it still passes, nothing broke.
 
 This keeps features lean. You only write code that a test demanded.
 
@@ -70,7 +70,7 @@ should not allow cancelling a completed appointment
 ```
 
 The test name is the specification. Reading the spec file tells you what the class is supposed
-to do — you don't need to read the implementation.
+to do you don't need to read the implementation.
 
 <br>
 
