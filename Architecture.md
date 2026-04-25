@@ -3,7 +3,7 @@
 We structured MediSync around two architectural ideas that work well together: **microservices**
 at the system level and **Hexagonal Architecture** inside each service.
 
-At the system level, every bounded context — patients, doctors, appointments — runs as a
+At the system level, every bounded context as patients, doctors and appointments, runs as a
 separate process with its own database schema and its own deployment lifecycle. At the service
 level, each microservice is organized so that the business logic has absolutely no dependency
 on NestJS, TypeORM, or RabbitMQ. Those are infrastructure details that can be swapped out
@@ -11,7 +11,6 @@ without touching a single use case.
 
 <br>
 
-<!-- IMAGE PLACEHOLDER — Full architecture diagram -->
 > 📷 _Insert full architecture diagram here_
 
 <br>
@@ -62,7 +61,7 @@ of those knows `infrastructure/` exists.
 
 ## How a Request Flows Through the System
 
-Taking "register a patient" as the example — this pattern repeats for every write operation:
+Taking "register a patient" as the example, this pattern repeats for every write operation:
 
 ```
 React App  →  POST /patients
@@ -90,10 +89,9 @@ HTTP 201 Created  →  React App
 
 All services share one PostgreSQL instance but each operates in its own schema. No service
 ever queries another service's tables. When the appointments-service needs a patient's name,
-it reads from a local denormalized copy that arrived via the `event.patient.registered` event
-— not from a join across schemas.
+it reads from a local denormalized copy that arrived via the `event.patient.registered` event not from a join across schemas.
 
-This trade-off — duplicating some data in exchange for complete independence — is a deliberate
+This trade-off — duplicating some data in exchange for complete independence is a deliberate
 microservices decision.
 
 <br>
