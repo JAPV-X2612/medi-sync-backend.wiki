@@ -80,5 +80,5 @@ locally. We accepted that trade-off because the autonomy it provides is worth it
 ## The API Gateway
 
 The gateway is a thin routing layer. It applies CORS, logs requests, handles exception
-formatting, and forwards everything downstream. There's no business logic here — that stays
+formatting, and forwards everything downstream. There's no business logic here that stays
 inside the domain services where it belongs.
