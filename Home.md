@@ -14,7 +14,7 @@
 
 MediSync is a medical appointment management platform built with an event-driven microservices
 architecture. Patients can register, browse specialist doctors, pick a time slot, and get an
-email confirmation — all without any service needing to talk directly to another one.
+email confirmation, all without any service needing to talk directly to another one.
 
 We built this project to put into practice the concepts covered throughout the course:
 hexagonal architecture, DDD, TDD, BDD, event-driven design, and continuous delivery. Every
@@ -22,7 +22,6 @@ decision in the codebase ties back to one of those topics.
 
 <br>
 
-<!-- IMAGE PLACEHOLDER — System overview diagram -->
 > 📷 _Insert system overview diagram here_
 
 <br>
