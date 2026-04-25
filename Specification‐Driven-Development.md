@@ -45,7 +45,7 @@ business constraint directly in the type system:
 - `@IsDateString()` — dates must be valid ISO 8601 strings
 - `@IsNotEmpty()` — empty strings are rejected at the HTTP boundary
 
-This means the domain never has to defend itself against malformed input — the DTO handled it
+This means the domain never has to defend itself against malformed input the DTO handled it
 before the use case was even called.
 
 <br>
