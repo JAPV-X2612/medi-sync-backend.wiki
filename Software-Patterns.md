@@ -24,7 +24,7 @@ Adapters are the concrete implementations of those interfaces. The three port ty
 - **Event publisher port** — for RabbitMQ
 - **Email notification port** — for Nodemailer (appointments-service only)
 
-Swapping an adapter — say, replacing Nodemailer with an API-based email provider — means
+Swapping an adapter say, replacing Nodemailer with an API-based email provider means
 writing one new class that implements the port. No use case changes.
 
 <br>
@@ -32,7 +32,7 @@ writing one new class that implements the port. No use case changes.
 ## Aggregate Root
 
 Aggregates group domain objects that belong together and enforce rules across them. The
-Aggregate Root is the only public entry point — all state changes go through it.
+Aggregate Root is the only public entry point, all state changes go through it.
 
 `Appointment` is the richest aggregate we have. It owns the full lifecycle of an appointment
 and guards every transition: you can only confirm a PENDING appointment, you can only complete
@@ -66,7 +66,7 @@ was saved before a validation rule changed.
 
 ## Domain Event
 
-When something meaningful happens — a patient registers, an appointment is confirmed — the
+When something meaningful happens, a patient registers, an appointment is confirmed — the
 service publishes a domain event and moves on. Other services that care about that fact
 subscribe and react independently.
 
@@ -79,10 +79,5 @@ picks it up whenever it's ready.
 ## Proxy
 
 The API Gateway uses a thin proxy controller per domain. Each one forwards the request to the
-right downstream service and returns the response. No business logic, no transformation — just
+right downstream service and returns the response. No business logic, no transformation, just
 routing. This keeps the gateway maintainable and the business logic where it belongs.
-
-<br>
-
-<!-- IMAGE PLACEHOLDER — Pattern relationship diagram -->
-> 📷 _Insert pattern overview diagram here_
