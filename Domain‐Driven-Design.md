@@ -70,7 +70,7 @@ flowchart LR
 
 The three main aggregates in the system are `Patient`, `Doctor`, and `Appointment`.
 
-`Patient` and `Doctor` are relatively straightforward — they hold profile data, enforce
+`Patient` and `Doctor` are relatively straightforward, they hold profile data, enforce
 format rules through value objects, and expose an `update()` method that keeps the
 `updatedAt` timestamp fresh.
 
