@@ -36,8 +36,33 @@ Each context uses the model it needs, nothing more.
 
 <br>
 
-<!-- IMAGE PLACEHOLDER — Bounded context map -->
-> 📷 _Insert bounded context map here_
+```mermaid
+flowchart LR
+    subgraph PC["Patient Context\npatient-service"]
+        PAT["Patient\nAggregate"]
+    end
+
+    subgraph DC["Doctor Context\ndoctor-service"]
+        DOC["Doctor\nAggregate"]
+        SPEC["Specialty"]
+        SCHED["Schedule"]
+    end
+
+    subgraph AC["Appointment Context\nappointments-service"]
+        APPT["Appointment\nAggregate"]
+    end
+
+    PAT -->|event.patient.registered| AC
+    DOC -->|event.doctor.profile-created| AC
+    APPT -->|event.appointment.*| PC
+    APPT -->|event.appointment.*| DC
+
+    classDef ctx  fill:#1e3a8a,color:#fff,stroke:#000
+    classDef agg  fill:#1e40af,color:#fff,stroke:none
+    classDef rel  fill:#0f766e,color:#fff,stroke:none
+
+    class PAT,DOC,SPEC,SCHED,APPT agg
+```
 
 <br>
 
@@ -59,6 +84,19 @@ four state-changing methods, each with a guard that prevents illegal transitions
 
 All of this lives on the entity itself. The use case calls `appointment.confirm()` and the
 entity decides whether that transition is valid.
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING : request()
+    PENDING --> CONFIRMED : confirm()
+    PENDING --> CANCELLED : cancel()
+    CONFIRMED --> CANCELLED : cancel()
+    CONFIRMED --> RESCHEDULED : reschedule()
+    CONFIRMED --> COMPLETED : complete()
+    RESCHEDULED --> CONFIRMED : confirm()
+    CANCELLED --> [*]
+    COMPLETED --> [*]
+```
 
 <br>
 
