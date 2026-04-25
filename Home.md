@@ -29,7 +29,7 @@ confirmation — all without any service needing to call another one directly.
 <table>
   <tr>
     <td width="50%">
-      <img alt="image" src="https://github.com/user-attachments/assets/a7627e83-096d-4915-a347-6c04fc77c199" />
+      <img alt="1" src="https://github.com/user-attachments/assets/d97066f6-5171-4cad-a791-0cfdc96703bc" />
       <p align="center"><sub>Screenshot 1</sub></p>
     </td>
     <td width="50%">
