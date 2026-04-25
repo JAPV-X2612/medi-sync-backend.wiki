@@ -1,126 +1,99 @@
-TDD is the practice of writing a failing test before writing the code that makes it pass.
-In MediSync, tests are not written after the fact to satisfy a coverage metric — they are
-the first artifact produced for any new behaviour.
+We followed TDD throughout the project: write a failing test first, implement just enough to
+make it pass, then clean up. The tests aren't there to prove the code works after the fact —
+they shaped how the code was written.
 
----
+<br>
 
-## The Red-Green-Refactor Cycle
+## Red → Green → Refactor
 
-```
-  RED      Write a test that describes the expected behaviour.
-           It fails because the implementation does not exist yet.
+The cycle is simple but strict:
 
-  GREEN    Write the minimum code needed to make the test pass.
-           No more, no less. Resist the urge to design ahead.
+- **Red** — write a test that describes the expected behaviour. It fails because nothing exists yet.
+- **Green** — write the minimum code to make it pass. No more.
+- **Refactor** — clean up the implementation. The test keeps you honest — if it still passes, nothing broke.
 
-  REFACTOR Clean up the implementation without changing its behaviour.
-           The test is the safety net that confirms nothing broke.
-```
+This keeps features lean. You only write code that a test demanded.
 
-This cycle keeps the codebase honest: every line of production code exists because a test
-required it, and every test exists because a business behaviour needed to be specified.
+<br>
 
----
+## Test Structure — Arrange / Act / Assert
 
-## Test Anatomy — Arrange / Act / Assert
+Every test follows AAA:
 
-Every test in MediSync follows the AAA structure:
+- **Arrange** — set up inputs, mocks, and initial state.
+- **Act** — call the method under test.
+- **Assert** — verify the result.
 
-- **Arrange** — set up the inputs, mocks, and initial state.
-- **Act** — call the method or function under test.
-- **Assert** — verify the outcome.
+This makes failing tests easy to diagnose. The three sections tell you exactly what was set up,
+what was called, and what was expected.
 
-This structure makes tests easy to read and diagnose. When a test fails, the three sections
-tell you immediately what was set up, what was invoked, and what was expected.
+<br>
 
----
+## What We Test
 
-## What Gets Tested
+**Domain entities and value objects** are tested with no mocks at all. The domain layer has no
+external dependencies, so we just instantiate real objects and assert on real behaviour. These
+tests run in milliseconds.
 
-### Domain entities and value objects — pure unit tests
+Scenarios we cover here:
+- `Email.create()` throws on invalid format
+- `Patient.create()` produces a valid entity with a generated id
+- `appointment.confirm()` transitions status correctly
+- `appointment.confirm()` throws when the appointment isn't PENDING
+- `appointment.cancel()` throws when status is COMPLETED
 
-No mocks, no infrastructure. These tests run entirely in memory. The domain layer has no
-external dependencies, so tests instantiate real objects and assert on real behaviour.
+**Use cases** are tested with mocked ports. Repository and publisher interfaces are replaced
+with Jest mocks (`jest.fn()`). We control what the repository returns and assert what the use
+case does with it.
 
-Example scenarios covered:
+Scenarios we cover here:
+- `CreatePatientUseCase` saves the patient and publishes the event when no duplicate exists
+- `CreatePatientUseCase` throws `ConflictException` when the email is already taken
+- `RequestAppointmentUseCase` persists the appointment with PENDING status
+- `ConfirmAppointmentUseCase` throws `NotFoundException` when the appointment doesn't exist
 
-- `Patient.create()` with valid props produces a patient with a generated UUID.
-- `Email.create()` throws on an invalid format.
-- `appointment.confirm()` transitions status from PENDING to CONFIRMED.
-- `appointment.confirm()` throws when status is not PENDING.
-- `appointment.cancel()` throws when status is COMPLETED.
+**E2E tests** start the NestJS application with `Test.createTestingModule()` and replace
+infrastructure providers with in-memory fakes. Supertest drives HTTP calls and asserts on
+response codes and bodies.
 
-### Use cases — unit tests with mocked ports
+<br>
 
-Use cases depend on repository and publisher ports. In tests, these are replaced with
-Jest mock functions (`jest.fn()`). The test controls what the repository returns and
-asserts what the use case does with those values.
+## Test Naming
 
-Example scenarios covered:
-
-- `CreatePatientUseCase` saves the patient and publishes the event when no duplicate exists.
-- `CreatePatientUseCase` throws `ConflictException` when a patient with the same email exists.
-- `RequestAppointmentUseCase` persists the appointment with PENDING status.
-- `ConfirmAppointmentUseCase` throws `NotFoundException` when the appointment does not exist.
-
-### E2E tests
-
-End-to-end tests start the NestJS application with `Test.createTestingModule()` and replace
-infrastructure providers with in-memory fakes or mocks. Supertest drives HTTP requests
-against the running application and asserts on response status codes and bodies.
-
----
-
-## Naming Convention
-
-Tests use the `should` / `should not` pattern to describe behaviour from the outside:
+We use the `should` / `should not` convention everywhere:
 
 ```
-should create a patient and publish a registered event
-should throw NotFoundException when patient does not exist
-should not allow duplicate email registration
-should return all appointments for a given patient
-should throw when confirming an already-confirmed appointment
+should create the patient when all inputs are valid
+should throw ConflictException when email is already registered
+should transition appointment to CONFIRMED when confirmed from PENDING
+should not allow cancelling a completed appointment
 ```
 
-The test description is the specification. Reading the test file should tell a new developer
-what the class is supposed to do, without reading the implementation.
+The test name is the specification. Reading the spec file tells you what the class is supposed
+to do — you don't need to read the implementation.
 
----
+<br>
 
-## Mock Policy
+## Mocking Policy
 
-| Dependency type | In unit tests |
+| What | In unit tests |
 |---|---|
-| Repository port | Mocked with `jest.fn()` |
+| Repository ports | Mocked with `jest.fn()` |
 | Event publisher port | Mocked with `jest.fn()` |
 | Email notification port | Mocked with `jest.fn()` |
 | Domain entities | Real instances — never mocked |
 | Value objects | Real instances — never mocked |
-| NestJS module wiring | Not tested — framework responsibility |
 
-Mocking is applied only at the boundaries of the system under test. Business logic inside
-entities and use cases is always exercised with real objects.
+We only mock at the boundaries of the system under test. Everything inside the domain is
+exercised with real objects.
 
----
+<br>
 
-## Coverage Policy
+## Coverage
 
-The minimum coverage threshold is **80%** across all services, enforced by Jest's
-`--coverage` flag. The CI pipeline runs `npm run test:cov` on every push. If coverage
-drops below the threshold, the build fails and no image is published.
+We set a minimum of **80% coverage** across all services, enforced by Jest's `--coverage` flag
+in CI. If the threshold isn't met, the build fails and no image gets published. SonarCloud
+evaluates the lcov reports generated by Jest and adds a second quality gate on top.
 
-SonarCloud evaluates coverage results from the lcov reports generated by Jest and applies
-an additional quality gate at the analysis stage.
-
----
-
-## Where Tests Live
-
-- **Unit tests:** co-located with the file under test, suffix `.spec.ts`
-  - `create-patient.use-case.ts` → `create-patient.use-case.spec.ts`
-  - `patient.entity.ts` → `patient.entity.spec.ts`
-- **E2E tests:** in the `test/` directory at the service root, suffix `.e2e-spec.ts`
-
-This placement makes tests discoverable and keeps the feedback loop tight — a developer
-working on a use case sees its tests in the same directory.
+Tests live next to the file they test (`.spec.ts`) for unit tests, and in the `test/` folder
+at the service root for e2e (`.e2e-spec.ts`).
