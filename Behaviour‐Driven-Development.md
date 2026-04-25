@@ -66,8 +66,6 @@ The output became the two contract files that live in `contracts/events/`.
 
 ### Domain Events — What Happens in the System
 
-<!-- IMAGE PLACEHOLDER — Domain events sticky board -->
-> 📷 _Insert domain events board here_
 
 | Event | Who triggers it |
 |---|---|
@@ -87,8 +85,7 @@ The output became the two contract files that live in `contracts/events/`.
 
 ### Commands & Actors — Who Does What
 
-<!-- IMAGE PLACEHOLDER — Commands and actors diagram -->
-> 📷 _Insert commands and actors diagram here_
+
 
 | Actor | Command | Resulting Event |
 |---|---|---|
