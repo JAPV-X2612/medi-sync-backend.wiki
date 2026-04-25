@@ -49,7 +49,7 @@ would cascade to everything that depends on it.
 When something meaningful happens in a service, it publishes a domain event and moves on.
 Other services subscribe to the events they care about and handle them independently.
 
-The appointments-service doesn't call the patient-service when it needs a patient's name — it
+The appointments-service doesn't call the patient-service when it needs a patient's name, it
 already has it, cached from the `event.patient.registered` event it received earlier.
 
 <br>
